@@ -1,0 +1,887 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and saved delivery address (PII isolated to owner and admin)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "phoneE164": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "profileCompleted": {
+          "type": "boolean"
+        },
+        "defaultAddressId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "savedAddress": {
+          "type": "object",
+          "description": "Saved default delivery address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Customer saved delivery address with GPS coordinates",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "enum": ["Home", "Work", "Other"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "house": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "street": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "area": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 6,
+          "pattern": "^[0-9]{5,6}$"
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 6
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "label",
+        "fullName",
+        "phone",
+        "house",
+        "street",
+        "area",
+        "city",
+        "state",
+        "pincode",
+        "postalCode",
+        "notes",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserCartItem": {
+      "title": "UserCartItem",
+      "description": "Customer persisted shopping cart item stored under /users/{userId}/cart/{cartItemId}",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number"
+        },
+        "mrp": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "requiresPrescription": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "productId",
+        "name",
+        "price",
+        "requiresPrescription",
+        "imageUrl",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RiderProfile": {
+      "title": "RiderProfile",
+      "description": "Delivery rider registration and admin approval status",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["bike", "scooter", "car", "bicycle"]
+        },
+        "vehicleNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "licenseNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "phone",
+        "vehicleType",
+        "vehicleNumber",
+        "licenseNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Pharmacy catalog product shared across customer, store admin, and rider flows",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "nameLower": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "composition": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "genericName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Pain & Fever",
+            "Cold & Allergy",
+            "Antibiotics",
+            "Vitamins & Wellness",
+            "First Aid",
+            "Digestive Care",
+            "Skin Care",
+            "Chronic Care",
+            "Medical Devices",
+            "Medicines",
+            "Baby Care",
+            "Personal Care",
+            "Women Care",
+            "Health & Nutrition",
+            "OTC",
+            "Vitamins & Supplements",
+            "Diabetic Care",
+            "Household",
+            "Ayurvedic",
+            "Devices",
+            "Combo Packs"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "dosage": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "manufacturer": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "price": {
+          "type": "number"
+        },
+        "mrp": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "requiresPrescription": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "searchTokens": {
+          "type": "array"
+        },
+        "lastOrderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "price",
+        "stock",
+        "requiresPrescription",
+        "imageUrl",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pharmacy Cash-on-Delivery order shared across customer, store admin, and rider",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryAddress": {
+          "type": "object"
+        },
+        "deliveryLocation": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD"]
+        },
+        "requiresPrescription": {
+          "type": "boolean"
+        },
+        "hasPrescription": {
+          "type": "boolean"
+        },
+        "prescriptionUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "prescriptionImage": {
+          "type": "string",
+          "maxLength": 524288
+        },
+        "prescriptionImageUrl": {
+          "type": "string",
+          "maxLength": 524288
+        },
+        "prescriptionStatus": {
+          "type": "string",
+          "enum": ["not_required", "pending", "approved", "rejected", "verified"]
+        },
+        "prescriptionNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "placed",
+            "prescription_verified",
+            "rejected",
+            "packed",
+            "out_for_delivery",
+            "delivered",
+            "cancelled",
+            "Order Placed",
+            "Placed",
+            "Rx Verified",
+            "Prescription Verified",
+            "Rejected",
+            "Packed",
+            "Out for Delivery",
+            "Out For Delivery",
+            "Delivered",
+            "DELIVERED",
+            "Cancelled",
+            "Canceled"
+          ]
+        },
+        "riderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "riderName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "riderPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryOtp": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "otpVerified": {
+          "type": "boolean"
+        },
+        "statusHistory": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "customerId",
+        "customerName",
+        "customerEmail",
+        "deliveryAddress",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "totalAmount",
+        "paymentMethod",
+        "requiresPrescription",
+        "prescriptionUrl",
+        "prescriptionStatus",
+        "prescriptionNote",
+        "status",
+        "riderId",
+        "riderName",
+        "riderPhone",
+        "statusHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home screen promotional offer banner managed by store admin",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "targetCategory": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "targetBrand": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "imageUrl", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "HealthArticle": {
+      "title": "HealthArticle",
+      "description": "Pharmacist-authored health article displayed on the Home screen",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "summary", "imageUrl", "publishedDate", "published", "createdAt", "updatedAt"]
+    },
+    "PrescriptionRequest": {
+      "title": "PrescriptionRequest",
+      "description": "Customer prescription upload callback request from Upload Prescription / Quick Order",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{10}$"
+        },
+        "deliveryAddress": {
+          "type": "object"
+        },
+        "prescriptionUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_callback", "called_back", "converted_to_order", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "prescriptionUrl",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public pharmacy store contact metadata such as support phone",
+      "type": "object",
+      "properties": {
+        "supportPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "storeName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["supportPhone", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Store administrator access registry; shashankgs364@gmail.com is bootstrapped as first admin"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and saved delivery address isolated to owner and admin"
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/UserAddress" },
+      "description": "Saved customer delivery addresses"
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/UserCartItem" },
+      "description": "Customer persisted shopping cart items isolated to the owning signed-in user"
+    },
+    "/riders/{userId}": {
+      "schema": { "$ref": "#/entities/RiderProfile" },
+      "description": "Delivery rider applications and approval states"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Pharmacy product catalog managed by store admin and read by customers"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer Cash-on-Delivery orders shared across customer, store admin, and rider"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Promotional offer banners displayed on the customer Home screen"
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/HealthArticle" },
+      "description": "Health articles displayed on the customer Home screen"
+    },
+    "/prescriptionRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PrescriptionRequest" },
+      "description": "Quick-order prescription uploads requesting a pharmacist callback"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store configuration document (e.g. /settings/store with supportPhone)"
+    }
+  }
+}

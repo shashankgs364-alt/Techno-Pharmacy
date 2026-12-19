@@ -1,0 +1,8 @@
+{
+  "name": "Techno Pharmacy",
+  "description": "Mobile-first pharmacy storefront, prescription verification, and Cash on Delivery dispatch platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
